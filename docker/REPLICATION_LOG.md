@@ -115,7 +115,8 @@ the paper's benchmarks and its large-scale data collection need testbed access.
 ## How to reproduce
 
 ```
-cd /data/ecervera/OSRR/ICRA/2024/repos/cloudgripper__autograsper
+git clone -b osrr-replication https://github.com/OpenSourceRoboticsRepos/cloudgripper__autograsper.git
+cd cloudgripper__autograsper
 docker build --progress=plain -t osrr/cloudgripper__autograsper:devcontainer -f .devcontainer/Dockerfile .
 docker build --progress=plain -t osrr/cloudgripper__autograsper:demo -f docker/Dockerfile.demo .
 docker run --rm --name osrr_autograsper osrr/cloudgripper__autograsper:demo                    # offline, ~2 min
