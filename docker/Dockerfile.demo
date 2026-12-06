@@ -1,0 +1,30 @@
+# Replication image for cloudgripper/autograsper (ICRA 2024, CloudGripper).
+#
+# Layered on the repo's own devcontainer image (.devcontainer/Dockerfile:
+# python:3.12-slim + ffmpeg + build-essential), installing the exact dependency
+# set from uv.lock (the devcontainer's postCreateCommand step) plus libGL/glib
+# for opencv and h5py for the dataset tools.
+#
+# Build (from the repo root):
+#   docker build --progress=plain -t osrr/cloudgripper__autograsper:devcontainer -f .devcontainer/Dockerfile .
+#   docker build --progress=plain -t osrr/cloudgripper__autograsper:demo -f docker/Dockerfile.demo .
+# Run (offline: pytest + stacking data-collection loop against the local API mock):
+#   docker run --rm --name osrr_autograsper osrr/cloudgripper__autograsper:demo
+# Also validate the public sample dataset (needs internet; HTTP Range reads, ~85 MB, ~8 min):
+#   docker run --rm --name osrr_autograsper -e DEMO_DATASET=1 osrr/cloudgripper__autograsper:demo
+# No CloudGripper account/token is used: GripperRobot is pointed at docker/mock_cloudgripper.py.
+ARG BASE_IMAGE=osrr/cloudgripper__autograsper:devcontainer
+FROM ${BASE_IMAGE}
+
+RUN apt-get update && apt-get install -y --no-install-recommends libgl1 libglib2.0-0 \
+    && rm -rf /var/lib/apt/lists/*
+
+RUN pip install --no-cache-dir uv==0.5.31
+COPY pyproject.toml uv.lock /app/
+RUN uv export --frozen --no-hashes --no-emit-project -o /tmp/req.txt \
+    && pip install --no-cache-dir -r /tmp/req.txt \
+    && pip install --no-cache-dir h5py==3.12.1
+
+COPY . /app
+ENV PYTHONUNBUFFERED=1 CLOUDGRIPPER_TOKEN=mock-token-not-a-real-credential
+CMD ["bash", "/app/docker/run_demo.sh"]
