@@ -4,14 +4,14 @@ year: 2024
 repo: cloudgripper__autograsper
 url: https://github.com/cloudgripper/autograsper
 commit: 630d2a1
-paper: CloudGripper: An Open Source Cloud Robotics Testbed for Robotic Manipulation Research, Benchmarking and Data Collection at Scale
+paper: "CloudGripper: An Open Source Cloud Robotics Testbed for Robotic Manipulation Research, Benchmarking and Data Collection at Scale"
 languages: Python
 ros: none
 upstream_docker: .devcontainer/Dockerfile works (base env only, deps installed by postCreateCommand)
 replication_files: CLAUDE.md, docker/Dockerfile.demo, docker/run_demo.sh, docker/mock_cloudgripper.py, docker/stacking_grasper.py, docker/run_stacking_demo.py, docker/demo_config.yaml, docker/tests/, docker/dataset_summary.py, docker/remote_zip.py
 base_image: osrr/cloudgripper__autograsper:devcontainer (python:3.12-slim from .devcontainer/Dockerfile)
-gpu_required: no
-data: synthetic (local CloudGripper API mock) + downloaded Autograsper sample dataset partially via HTTP Range (archive 2.38 GB > budget; ~84 MB fetched: full metadata of 206 episodes + 3 full episodes)
+gpu_required: "no"
+data: "synthetic (local CloudGripper API mock) + downloaded Autograsper sample dataset partially via HTTP Range (archive 2.38 GB > budget; ~84 MB fetched: full metadata of 206 episodes + 3 full episodes)"
 demo: pytest of upstream client/vision/order code vs a local REST mock; 5-episode stack/destack data-collection loop (unmodified coordinator/recorder/state machine) with injected grasp slip and recovery; sample dataset validation
 run_command: docker build -t osrr/cloudgripper__autograsper:devcontainer -f .devcontainer/Dockerfile . && docker build -t osrr/cloudgripper__autograsper:demo -f docker/Dockerfile.demo . && docker run --rm --name osrr_autograsper -e DEMO_DATASET=1 osrr/cloudgripper__autograsper:demo
 result: partial
@@ -20,7 +20,7 @@ fixes: no tests upstream and stacking grasper git-ignored -> re-implemented Stac
 image_size: 1.78 GB
 build_minutes: 9
 work_minutes: 80
-date: 2026-12-06
+date: "2026-12-06"
 ---
 
 ## Summary
